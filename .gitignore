@@ -1,0 +1,62 @@
+# ---------------------------------------------------------------------------------------------------
+# Minimal repo: only the code to pull the data, build the datasets, train, analyze, and build the
+# slide deck, plus the few inputs the code can't recreate. Everything else (downloaded data, datasets,
+# embeddings, runs, models, analysis outputs, notes, archives) is ignored; regenerate it by following
+# README.md.
+#
+# Allowlist: ignore everything at the top level, then re-include the files below by name.
+# (git doesn't allow comments at the end of a pattern line, so notes go above each pattern.)
+# ---------------------------------------------------------------------------------------------------
+/*
+
+!/.gitignore
+!/README.md
+!/requirements.txt
+
+# --- Pipeline code, in the order the README runs it
+!/build_training_dataset.ipynb
+!/fetch_steam_tags.py
+!/generate_tag_mappings.ipynb
+!/fetch_images.py
+!/compute_clip_embeddings.py
+!/compute_siglip_embeddings.py
+!/run_training.sh
+!/stop_training.sh
+!/train_fusion.ipynb
+!/train_text_only.ipynb
+!/train_image_only.ipynb
+!/make_unimodal_notebooks.py
+!/dataset_analysis.ipynb
+!/model_analysis.ipynb
+!/slide_figures.ipynb
+
+# --- Inputs the code reads but can't recreate exactly
+!/data/
+/data/*
+# each game's Steam tag ids: an October 2026 snapshot (fetch_steam_tags.py gets today's tags, which differ)
+!/data/steam_tag_lookup.csv.gz
+# Steam tag id -> tag name
+!/data/tagids_tags.csv
+# hand-curated 113-label mapping
+!/data/tag_mapping_mason_curated.csv
+# top-100 mapping. generate_tag_mappings.ipynb made it, but it needs downloaded images, which need a
+# dataset build, which needs a mapping; committing it breaks that loop.
+!/data/tag_mappings_top100.csv
+
+# --- README diagram (source and rendered SVG, which the README embeds)
+!/docs/
+
+# --- Slide deck. Figures are committed so the deck builds without any data
+# (regenerate them with slide_figures.ipynb); the built PDF and stray exports are not.
+!/deck/
+/deck/output/
+/deck/figures/*.svg.png
+/deck/figures/.png
+/deck/figures/fig_heads.png
+
+# --- Clutter anywhere in the re-included folders
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.DS_Store
+.ntfy_topic

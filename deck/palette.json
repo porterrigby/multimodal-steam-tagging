@@ -1,0 +1,14 @@
+{
+  "primary": "#1F1F1F",
+  "accent": "#DA6039",
+  "ink": "#1F2937",
+  "muted": "#6B7280",
+  "rule": "#E5E7EB",
+  "tint": "#EFEFEF",
+  "accent_tint": "#FCF1ED",
+  "figure_grey": "#9095A0",
+  "fonts": [
+    "Adwaita Sans",
+    "Noto Sans"
+  ]
+}
