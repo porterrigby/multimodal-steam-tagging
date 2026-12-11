@@ -1,5 +1,7 @@
 # Video Game Storefront Modeling: A Multimodal Approach to Tagging
 
+**[Read the paper](cs533_project_report.pdf)**
+
 Predicts a game's Steam tags from its store description (fine-tuned BERT) and store images (frozen CLIP or
 SigLIP 2 features), combined by an MLP. Data and training outputs are not included, unless they cannot be directly
 reproduced using the source code contained in this repository.
